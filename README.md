@@ -18,7 +18,7 @@ The MVP is built in feature-by-feature commits. See `git log --oneline` for the 
 
 ## Quick start
 
-1. Start MySQL and, on a fresh machine, run `database/00_create_database.sql` as a MySQL account with `CREATE DATABASE` permission. Then run `database/banking_app_db.sql` and `database/seed.sql` as the application database user.
+1. Start MySQL and, on a fresh machine, run `database/00_create_database.sql` as a MySQL account with `CREATE DATABASE` permission. Then run `database/banking_app_db.sql` and `database/seed.sql` as the application database user. If your database was created before the admin audit feature, also run `database/migrations/001_status_audit.sql`.
 2. Copy `src/main/resources/db.properties.example` to `src/main/resources/db.properties` and set your local database user/password.
 3. Build and run:
    - NetBeans: open the folder as a Maven project and press Run.

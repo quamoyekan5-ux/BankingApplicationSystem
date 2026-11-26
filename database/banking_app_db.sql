@@ -89,6 +89,18 @@ CREATE TABLE IF NOT EXISTS transfers (
     CONSTRAINT chk_transfer_status CHECK (status IN ('COMPLETED', 'FAILED'))
 );
 
+-- Audit trail requested by the admin journey: who changed an account state and when.
+CREATE TABLE IF NOT EXISTS account_status_changes (
+    change_id   BIGINT AUTO_INCREMENT PRIMARY KEY,
+    account_id  BIGINT NOT NULL,
+    admin_id    BIGINT NOT NULL,
+    old_status  VARCHAR(20) NOT NULL,
+    new_status  VARCHAR(20) NOT NULL,
+    changed_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_status_change_account FOREIGN KEY (account_id) REFERENCES accounts (account_id),
+    CONSTRAINT fk_status_change_admin FOREIGN KEY (admin_id) REFERENCES admins (admin_id)
+);
+
 -- Indexes used by the login, dashboard history and admin search screens.
 -- MySQL has no CREATE INDEX IF NOT EXISTS, so each statement is prepared only when missing.
 SET @create_idx = IF(

@@ -1,7 +1,7 @@
 package com.groupone.bankingmanagementsystem.util;
 
 import java.security.SecureRandom;
-import java.util.function.Predicate;
+import java.sql.SQLException;
 
 /**
  * Generates the unique 10-digit account numbers required by FR02.
@@ -34,16 +34,36 @@ public final class AccountNumberGenerator {
     }
 
     /**
+     * Checks whether a generated candidate is already stored.
+     *
+     * <p>This custom functional interface allows DAO methods that throw {@link SQLException} to be
+     * passed directly to {@link #generateUnique(ExistenceCheck)}.</p>
+     */
+    @FunctionalInterface
+    public interface ExistenceCheck {
+
+        /**
+         * Checks for a duplicate.
+         *
+         * @param candidate generated account number
+         * @return {@code true} if the number already exists
+         * @throws SQLException on database failure
+         */
+        boolean exists(String candidate) throws SQLException;
+    }
+
+    /**
      * Generates a number and retries while the database reports a duplicate.
      *
-     * @param numberExists predicate that checks the database for an existing account number
+     * @param numberExists check that queries the database for an existing account number
      * @return a number that passed the uniqueness check
+     * @throws SQLException if the duplicate check cannot reach the database
      * @throws IllegalStateException if no free number is found after 100 attempts
      */
-    public static String generateUnique(Predicate<String> numberExists) {
+    public static String generateUnique(ExistenceCheck numberExists) throws SQLException {
         for (int attempt = 0; attempt < 100; attempt++) {
             String candidate = generate();
-            if (!numberExists.test(candidate)) {
+            if (!numberExists.exists(candidate)) {
                 return candidate;
             }
         }
