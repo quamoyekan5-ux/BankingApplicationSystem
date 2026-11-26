@@ -43,7 +43,7 @@ public final class RegisterFrame extends JFrame {
      */
     public RegisterFrame() {
         super("OLY BANK - Create Account");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(UiTheme.BACKGROUND);
         add(UiTheme.header("Create Account", "Fields marked * are required"), BorderLayout.NORTH);

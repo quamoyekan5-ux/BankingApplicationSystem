@@ -29,7 +29,7 @@ public final class CustomerLoginFrame extends JFrame {
      */
     public CustomerLoginFrame() {
         super("OLY BANK - Customer Login");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(UiTheme.BACKGROUND);
         add(UiTheme.header("Customer Login", "Use your 10-digit account number and 4-digit PIN"),

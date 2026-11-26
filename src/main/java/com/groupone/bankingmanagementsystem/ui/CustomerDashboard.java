@@ -47,7 +47,7 @@ public final class CustomerDashboard extends JFrame {
     public CustomerDashboard(CustomerSession session) {
         super("OLY BANK - Customer Dashboard");
         this.session = session;
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(UiTheme.BACKGROUND);
         add(UiTheme.header("Customer Dashboard", "Welcome back to OLY BANK"), BorderLayout.NORTH);

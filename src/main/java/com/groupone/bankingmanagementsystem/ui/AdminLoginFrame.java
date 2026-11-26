@@ -29,7 +29,7 @@ public final class AdminLoginFrame extends JFrame {
      */
     public AdminLoginFrame() {
         super("OLY BANK - Admin Login");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(UiTheme.BACKGROUND);
         add(UiTheme.header("Admin Login", "Administrator access only"), BorderLayout.NORTH);

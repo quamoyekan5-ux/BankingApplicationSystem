@@ -52,7 +52,7 @@ public final class AdminDashboard extends JFrame {
     public AdminDashboard(AdminSession session) {
         super("OLY BANK - Admin Dashboard");
         this.session = session;
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(UiTheme.BACKGROUND);
         add(UiTheme.header("Admin Dashboard", "Signed in as " + session.getUsername()), BorderLayout.NORTH);
