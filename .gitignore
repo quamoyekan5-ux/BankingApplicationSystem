@@ -1,0 +1,20 @@
+# Maven build output
+target/
+
+# NetBeans private/user-specific project files
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# Local database secrets - copy db.properties.example instead of committing this file
+src/main/resources/db.properties
+*.local.properties
+
+# Logs and OS/IDE clutter
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/

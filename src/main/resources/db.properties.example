@@ -1,0 +1,5 @@
+# Copy this file to src/main/resources/db.properties and edit it locally.
+# Never commit the real password file - it is listed in .gitignore.
+db.url=jdbc:mysql://localhost:3306/banking_management_system?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=banking_app_user
+db.password=replace_with_local_password
