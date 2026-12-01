@@ -60,7 +60,7 @@ public final class RegisterFrame extends JFrame {
         UiTheme.addFormRow(form, constraints, 3, "Email *", email);
         UiTheme.addFormRow(form, constraints, 4, "Address *", address);
         UiTheme.addFormRow(form, constraints, 5, "Date of birth", dateOfBirth);
-       UiTheme.addFormRow(form, constraints, 6, "Format: yyyy-MM-dd", new JLabel(""));
+        UiTheme.addFormRow(form, constraints, 6, "Format: yyyy-MM-dd", new JLabel(""));
         UiTheme.addFormRow(form, constraints, 7, "Gender", gender);
         UiTheme.addFormRow(form, constraints, 8, "Occupation", occupation);
         UiTheme.addFormRow(form, constraints, 9, "Account type *", accountType);
